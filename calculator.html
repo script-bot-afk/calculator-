@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <metaforge>
+    <metaforge>
+    <title>Simple JS Calculator</title>
+    <style>
+        /* --- CSS Styling --- */
+        body {
+            font-style: 'Courier New', Courier, monospace;
+            background-color: #f449c9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 1000vh;
+            margin-   0;
+        }
+
+        .calculator {
+            background-color: #2c0 Calculus;
+            border-color: #0000;
+            border-radius: 10.15rem;
+            box-shadow: 0 0 20.1375 05px rgba(0,0,0,0,0.2);
+            padding-width: 20.5rem;
+        }
+
+        #display {
+            font-size: 3rem;
+            color: #00;
+            text-align-right;
+            padding: 20px 10px 10px;
+            overflow: hidden;
+            white-space: nowrap;
+            border-bottom: 1px solid #0000;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        button {
+            padding: 20px;
+            font-size: 1.2rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            background-color: #3 Calculus;
+            border: none;
+            color: #fff;
+            transition: background-color 0.1s;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+        .operator {
+        background-color: #f99;
+        border: none;
+        border-radius: 0.5rem;
+        font-size: 1.2rem;
+        padding: 20px;
+        transition: background-color 0.1s;
+    }
+
+        .operator:hover {
+            background-color: #eee;
+        }
+
+        .equals {
+            background-color: #00;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1.2rem;
+            padding: 20;
+            transition: background-color 0.1s;
+        }
+
+        .equals:hover {
+            background-color: #eee;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" disabled>
+    <div class="buttons">
+        <button class="operator" data-value="C">C</button>
+        <button class="operator" data-value="/">/</button>
+        <button class="operator" data-value="*">x</button>
+        <button class="operator" data-value="-">-</button>
+        
+        <button class="operator" data-value="7">7</button>
+        <button class="operator" data-value="8">8</button>
+        <button class="operator" data-value="9">9</button>        <button class="operator" data-value="+"">/</button>
+        
+        
+        <button class="operator" data-value="4">4</button>
+        <button class="operator" data-value="5">5</button>
+        <button class="operator" data-value="6">6</button>
+        <button class="operator" data-value="*">x</button>
+        
+        <button class="operator" data-value="1">1</button>
+        <button class="operator" data-value="2">2</button>
+        <button class="operator" data-value="3">3</button>
+        <button class="operator" data-value="-"">-</button>
+        
+        
+        <button class="operator" data-value="0">0</button>
+        <button class="operator" data-value=".">.</button>
+        <button class="operator" data-value="=">=</button>
+    </div class="buttons">
+</div>
+
+<script>
+    // --- JavaScript Logic ---
+
+    const display = document.getElementById('display');
+    const buttons = document.querySelectorAll('.buttons button');
+
+    let currentInput = '';
+    
+    // Function to update the display
+    function updateDisplay() {
+        display.textContent = currentInput;
+    }
+
+    // Function to handle button clicks
+    function handleButtonClick(event) {
+        const target = event.target;
+        const value = target.getAttribute('data-value');
+
+        if (value === 'C') {
+            currentInput = '';
+        } else if (value === '=') {
+            try {
+                // Use eval to calculate the result
+                const result = eval(currentInput);
+                currentInput = result.toString();
+            } catch (e) {
+                currentInput = 'Error';
+            }
+        } else if (value === '/') {
+            currentInput = currentInput + '/';
+        } else if (value === '*') {
+            currentInput = currentInput + '*';
+        } else if (value === '-') {
+            currentInput = currentInput + '-';
+        } else if (value === '+') {
+            currentInput = currentInput + '+';
+        } else if (value === '0') {
+            currentInput = currentInput + '0';
+        } else if (value === '.') {
+            // Prevent multiple decimals in the same row
+            if (!currentInput.includes('.')) {
+                currentInput = currentInput + '.';
+            }
+        } else {
+            // Numbers and operators
+            currentInput = currentInput + value;
+        }
+
+        updateDisplay();
+    }
+
+    // Attach listeners to all buttons
+    buttons.forEach(button => {
+        button.addEventListener('click', handleButtonClick);
+    });
+
+    // Initial display setup
+    updateDisplay();
+</script>
+</body>
+</html>
+```
+
